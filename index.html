@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lovisas Trädgårdsskötsel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Patrick+Hand&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f7f0e0;--parchment:#ede3c8;
+  --red:#b03a2e;--red-dark:#7a2018;--red-light:#e8c4bc;
+  --green:#4a7c3f;--green-dark:#2d5228;--green-pale:#d4edda;
+  --brown:#7a5c3a;--brown-dark:#4a3522;--tan:#c4934a;
+  --sky:#7ab8d4;--sky-pale:#d4eaf5;
+  --ink:#2c1f14;--orange:#e07820;--yellow:#f0c840;
+  --serif:'Lora',Georgia,serif;--hand:'Patrick Hand',cursive;--scrawl:'Caveat',cursive;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--hand);background:var(--cream);color:var(--ink);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:0.5}
+.site-banner{position:fixed;top:0;left:0;right:0;z-index:100;display:grid;grid-template-columns:1fr auto;background:#5b9fc0;border-bottom:4px solid #3a7a96}
+.site-banner::after{content:'';position:absolute;bottom:-14px;left:0;right:0;height:14px;background:#5b9fc0;clip-path:polygon(0% 0%,3% 100%,6% 20%,9% 90%,12% 10%,15% 80%,18% 15%,21% 85%,24% 20%,27% 75%,30% 25%,33% 70%,36% 30%,39% 65%,42% 35%,45% 60%,48% 40%,51% 55%,54% 45%,57% 50%,60% 40%,63% 65%,66% 30%,69% 70%,72% 25%,75% 75%,78% 20%,81% 80%,84% 15%,87% 85%,90% 10%,93% 90%,96% 5%,100% 70%,100% 0%)}
+.banner-logo-wrap{padding:.7rem 1.8rem;display:flex;align-items:center;border-right:3px solid #3a7a96}
+.nav-logo{font-family:var(--scrawl);font-size:1.8rem;font-weight:700;color:var(--ink);text-decoration:none;text-shadow:1px 1px 0 rgba(0,0,0,.15);white-space:nowrap}
+.nav-logo span{color:var(--yellow)}
+.banner-nav-wrap{background:#3a7a96;padding:.4rem 1.6rem .4rem 1.4rem;display:flex;align-items:center;position:relative}
+.banner-nav-wrap::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:repeating-linear-gradient(180deg,var(--tan) 0,var(--tan) 8px,transparent 8px,transparent 16px)}
+.nav-links{display:flex;gap:0;list-style:none;align-items:stretch}
+.nav-links li{position:relative}
+.nav-links li+li::before{content:'✦';position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:.5rem;color:var(--tan);opacity:.6}
+.nav-links a{font-family:var(--scrawl);font-size:1.1rem;font-weight:700;color:var(--ink);text-decoration:none;padding:.5rem 1.1rem;display:flex;align-items:center;transition:color .15s,background .15s;white-space:nowrap;position:relative;letter-spacing:.02em}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.2)}
+.nav-links a::after{content:'';position:absolute;bottom:4px;left:1.1rem;right:1.1rem;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav-links a:hover::after{transform:scaleX(1)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;padding-top:72px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(165deg,var(--sky-pale) 0%,var(--cream) 55%,var(--green-pale) 100%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:var(--green);clip-path:polygon(0% 60%,2% 30%,4% 55%,7% 25%,9% 50%,12% 20%,15% 45%,18% 15%,20% 40%,23% 65%,26% 35%,29% 60%,32% 30%,35% 55%,38% 25%,41% 50%,44% 20%,47% 45%,50% 15%,53% 40%,56% 60%,59% 30%,62% 55%,65% 25%,68% 50%,71% 20%,74% 45%,77% 15%,80% 40%,83% 65%,86% 35%,89% 55%,92% 25%,95% 50%,98% 20%,100% 40%,100% 100%,0% 100%);z-index:2}
+.hero-text{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:5rem 3rem 8rem 4rem;opacity:0;animation:fadeUp .9s .2s ease forwards}
+.hero-stamp{display:inline-block;background:var(--red);color:var(--cream);font-family:var(--scrawl);font-size:.85rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.35rem 1rem;margin-bottom:1.5rem;transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--red-dark);width:fit-content}
+.hero-title{font-family:var(--scrawl);font-size:clamp(3.2rem,6vw,5.5rem);font-weight:700;line-height:1.05;color:var(--ink);margin-bottom:1.4rem;text-shadow:2px 3px 0 rgba(44,31,20,.12)}
+.hero-title em{font-style:italic;color:var(--green-dark);display:block;font-size:.85em}
+.hero-body{font-family:var(--hand);font-size:1.1rem;line-height:1.75;color:var(--brown-dark);max-width:44ch;margin-bottom:2.4rem}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-red{display:inline-block;padding:.85rem 2rem;background:var(--red);color:var(--cream);font-family:var(--scrawl);font-size:1.1rem;font-weight:700;text-decoration:none;border:3px solid var(--red-dark);box-shadow:4px 4px 0 var(--red-dark);transform:rotate(-.5deg);transition:transform .15s,box-shadow .15s}
+.btn-red:hover{transform:rotate(-.5deg) translate(-2px,-2px);box-shadow:6px 6px 0 var(--red-dark)}
+.btn-green{display:inline-block;padding:.85rem 2rem;background:var(--green);color:var(--cream);font-family:var(--scrawl);font-size:1.1rem;font-weight:700;text-decoration:none;border:3px solid var(--green-dark);box-shadow:4px 4px 0 var(--green-dark);transform:rotate(.5deg);transition:transform .15s,box-shadow .15s}
+.btn-green:hover{transform:rotate(.5deg) translate(-2px,-2px);box-shadow:6px 6px 0 var(--green-dark)}
+.hero-illo{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;padding:5rem 2rem 8rem;opacity:0;animation:fadeIn 1.2s .4s ease forwards}
+section{position:relative;z-index:1}
+.section-label{font-family:var(--scrawl);font-size:.9rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--tan);margin-bottom:.6rem}
+.section-title{font-family:var(--scrawl);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:1.2rem}
+.section-title em{font-style:italic;color:var(--green-dark)}
+.about{padding:7rem 4rem 6rem;background:var(--parchment);border-top:5px solid var(--brown);border-bottom:5px solid var(--brown);position:relative;overflow:hidden}
+.about::before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,var(--brown) 0,var(--brown) 12px,var(--tan) 12px,var(--tan) 24px,var(--brown) 24px,var(--brown) 36px,var(--cream) 36px,var(--cream) 48px)}
+.about-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:4rem;align-items:start}
+.about-icon{width:120px;height:120px;flex-shrink:0;margin-top:.5rem}
+.about-text p{font-family:var(--hand);font-size:1.05rem;line-height:1.8;color:var(--brown-dark);margin-bottom:1rem;max-width:60ch}
+.cert-tag{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;padding:.6rem 1.2rem;background:var(--cream);border:2px dashed var(--brown);font-family:var(--scrawl);font-size:.95rem;color:var(--brown-dark);transform:rotate(-.8deg)}
+.services{padding:7rem 4rem;background:var(--cream)}
+.services-inner{max-width:1060px;margin:0 auto}
+.services-header{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:4rem}
+.services-intro{font-family:var(--hand);font-size:1.05rem;line-height:1.75;color:var(--brown-dark)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.card{background:var(--parchment);border:3px solid var(--brown);padding:2rem 1.8rem;position:relative;box-shadow:5px 5px 0 var(--brown-dark);transform:rotate(var(--r,0deg));transition:transform .2s,box-shadow .2s}
+.card:nth-child(1){--r:-.6deg}.card:nth-child(2){--r:.4deg}.card:nth-child(3){--r:-.3deg}.card:nth-child(4){--r:.5deg}.card:nth-child(5){--r:-.4deg}
+.card:hover{transform:rotate(0deg) translate(-3px,-4px);box-shadow:8px 9px 0 var(--brown-dark)}
+.card-num{font-family:var(--scrawl);font-size:2rem;font-weight:700;color:var(--red);opacity:.25;position:absolute;top:.8rem;right:1rem;line-height:1}
+.card-icon{width:52px;height:52px;margin-bottom:1rem}
+.card h3{font-family:var(--scrawl);font-size:1.35rem;font-weight:700;color:var(--red-dark);margin-bottom:.7rem;line-height:1.2}
+.card p{font-family:var(--hand);font-size:.92rem;line-height:1.7;color:var(--brown-dark)}
+.card.wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;--r:-.2deg}
+.tip{margin-top:1rem;padding:.8rem 1rem;background:var(--sky-pale);border-left:4px solid var(--sky);font-family:var(--hand);font-size:.88rem;line-height:1.6;color:var(--brown-dark)}
+.tip strong{display:block;font-family:var(--scrawl);font-size:1rem;color:var(--ink);margin-bottom:.25rem}
+.stad{padding:7rem 4rem;background:var(--green-dark);position:relative;overflow:hidden}
+.stad::before{content:'';position:absolute;top:0;left:0;right:0;height:20px;background:var(--green-dark);clip-path:polygon(0% 100%,2% 0%,4% 80%,6% 10%,8% 70%,10% 0%,12% 60%,14% 10%,16% 70%,18% 5%,20% 80%,22% 15%,24% 75%,26% 0%,28% 65%,30% 10%,32% 75%,34% 5%,36% 70%,38% 0%,40% 65%,42% 10%,44% 80%,46% 0%,48% 70%,50% 10%,52% 80%,54% 0%,56% 65%,58% 10%,60% 75%,62% 0%,64% 70%,66% 5%,68% 80%,70% 10%,72% 70%,74% 0%,76% 65%,78% 10%,80% 75%,82% 0%,84% 70%,86% 10%,88% 80%,90% 0%,92% 65%,94% 10%,96% 75%,98% 5%,100% 60%,100% 100%)}
+.stad-inner{max-width:960px;margin:0 auto}
+.stad .section-label{color:rgba(212,237,218,.7)}
+.stad .section-title{color:var(--cream)}
+.stad .section-title em{color:var(--yellow)}
+.stad-intro{font-family:var(--hand);font-size:1.05rem;color:rgba(247,240,224,.75);line-height:1.75;max-width:52ch;margin-bottom:3.5rem}
+.stad-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.stad-card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);padding:2.2rem 2rem;transition:background .3s,border-color .3s}
+.stad-card:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.stad-card h3{font-family:var(--scrawl);font-size:1.7rem;font-weight:700;color:var(--cream);margin-bottom:1.2rem}
+.stad-card h3 em{font-style:italic;color:var(--yellow)}
+.stad-card ul{list-style:none}
+.stad-card ul li{font-family:var(--hand);font-size:.9rem;color:rgba(247,240,224,.78);padding:.38rem 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:.6rem;align-items:baseline}
+.stad-card ul li::before{content:'✦';font-size:.55rem;color:var(--yellow);flex-shrink:0;margin-top:2px}
+.stad-btn{display:inline-block;margin-top:1.4rem;padding:.6rem 1.4rem;border:2px solid rgba(255,255,255,.3);color:rgba(247,240,224,.8);font-family:var(--scrawl);font-size:.95rem;font-weight:600;text-decoration:none;transition:all .2s}
+.stad-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.guarantee{margin-top:3rem;padding:1.4rem 1.8rem;background:rgba(240,200,64,.12);border:2px solid rgba(240,200,64,.4);font-family:var(--hand);font-size:.95rem;color:rgba(247,240,224,.85);display:flex;gap:1rem;align-items:center;max-width:700px}
+.guarantee-icon{font-size:1.8rem;flex-shrink:0}
+.rut{padding:6rem 4rem;background:var(--red);position:relative;overflow:hidden}
+.rut::before,.rut::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.05)}
+.rut::before{width:400px;height:400px;right:-100px;top:-100px}
+.rut::after{width:250px;height:250px;left:30%;bottom:-80px}
+.rut-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:5rem;align-items:center;width:100%}
+.rut-num{font-family:var(--scrawl);font-size:clamp(5rem,12vw,10rem);font-weight:700;color:var(--cream);line-height:.85;text-shadow:5px 6px 0 var(--red-dark);white-space:nowrap}
+.rut-num span{font-style:italic;color:var(--yellow)}
+.rut-sub{font-family:var(--hand);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,240,224,.6);margin-top:.5rem}
+.rut h3{font-family:var(--scrawl);font-size:2rem;font-weight:700;color:var(--cream);margin-bottom:1rem}
+.rut p{font-family:var(--hand);font-size:1.05rem;color:rgba(247,240,224,.8);line-height:1.75;margin-bottom:.8rem}
+.rut a{color:var(--yellow);font-weight:600}
+.contact{padding:7rem 4rem;background:var(--sky-pale);border-top:5px solid var(--sky);position:relative}
+.contact-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact h2{font-family:var(--scrawl);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:1rem}
+.contact h2 em{font-style:italic;color:var(--green-dark)}
+.contact-intro{font-family:var(--hand);font-size:1rem;line-height:1.75;color:var(--brown-dark);margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+.form-group label{font-family:var(--scrawl);font-size:.95rem;font-weight:600;color:var(--brown-dark)}
+.form-group input,.form-group textarea,.form-group select{border:2px solid var(--brown);background:var(--cream);padding:.75rem .9rem;font-family:var(--hand);font-size:.95rem;color:var(--ink);outline:none;resize:vertical;box-shadow:3px 3px 0 var(--brown-dark);transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--green);box-shadow:3px 3px 0 var(--green-dark)}
+.form-group textarea{min-height:110px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+footer{background:var(--brown-dark);padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:5px solid var(--brown)}
+.footer-logo{font-family:var(--scrawl);font-size:1.4rem;font-weight:700;color:var(--cream)}
+.footer-logo span{color:var(--yellow)}
+footer p{font-family:var(--hand);font-size:.85rem;color:rgba(247,240,224,.55)}
+footer a{color:rgba(247,240,224,.55);text-decoration:none}
+footer a:hover{color:var(--yellow)}
+.footer-links{display:flex;gap:1.8rem}
+.footer-links a{font-family:var(--scrawl);font-size:.95rem;color:rgba(247,240,224,.6);text-decoration:none}
+.footer-links a:hover{color:var(--yellow)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.delay-1{transition-delay:.15s}.delay-2{transition-delay:.3s}.delay-3{transition-delay:.45s}
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-text{padding:4rem 2rem 3rem}
+  .hero-illo{min-height:260px;padding:2rem 2rem 5rem}
+  .services-header,.contact-inner,.about-inner{grid-template-columns:1fr;gap:1.5rem}
+  .cards{grid-template-columns:1fr 1fr}
+  .card.wide{grid-column:span 2}
+  .stad-grid{grid-template-columns:1fr}
+  .rut-inner{gap:2.5rem}
+  .about,.services,.stad,.contact,.rut{padding:5rem 2rem}
+  footer{padding:2rem;flex-direction:column;text-align:center}
+}
+@media(max-width:640px){
+  .banner-nav-wrap{display:none}
+  .cards{grid-template-columns:1fr}
+  .card.wide{grid-column:span 1;grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+
+/* ── REFERENSER ── */
+.refs{
+  padding:7rem 4rem;
+  background:var(--parchment);
+  position:relative;overflow:hidden;
+}
+.refs::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:8px;
+  background:repeating-linear-gradient(90deg,
+    var(--brown) 0,var(--brown) 12px,var(--tan) 12px,var(--tan) 24px,
+    var(--brown) 24px,var(--brown) 36px,var(--cream) 36px,var(--cream) 48px
+  );
+}
+.refs-inner{max-width:1000px;margin:0 auto}
+.refs-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2rem;margin-top:3rem;
+}
+.ref-card{
+  background:var(--cream);
+  border:3px solid var(--brown);
+  padding:2rem 1.8rem 1.6rem;
+  position:relative;
+  box-shadow:5px 5px 0 var(--brown-dark);
+  transform:rotate(var(--r,0deg));
+  transition:transform .2s,box-shadow .2s;
+}
+.ref-card:nth-child(1){--r:-1.2deg}
+.ref-card:nth-child(2){--r:0.8deg}
+.ref-card:nth-child(3){--r:-0.6deg}
+.ref-card:hover{transform:rotate(0deg) translate(-3px,-4px);box-shadow:8px 9px 0 var(--brown-dark)}
+/* Pin at top */
+.ref-card::before{
+  content:'📌';
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  font-size:1.4rem;
+}
+.ref-stars{
+  color:var(--yellow);font-size:1.1rem;
+  margin-bottom:.8rem;
+  text-shadow:1px 1px 0 var(--tan);
+}
+.ref-text{
+  font-family:var(--hand);font-size:1rem;
+  line-height:1.75;color:var(--brown-dark);
+  font-style:italic;
+  margin-bottom:1.2rem;
+}
+.ref-text::before{
+  content:'"';
+  font-family:var(--scrawl);font-size:2.5rem;
+  color:var(--tan);line-height:0;
+  vertical-align:-0.6rem;margin-right:0.2rem;
+}
+.ref-author{
+  font-family:var(--scrawl);font-size:1rem;font-weight:700;
+  color:var(--red-dark);
+  border-top:2px dashed var(--tan);
+  padding-top:.8rem;
+}
+@media(max-width:1024px){.refs{padding:5rem 2rem}.refs-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site-banner">
+  <div class="banner-logo-wrap">
+    <a href="#" class="nav-logo">Lovisas <span>✦</span> Trädgårdsskötsel</a>
+  </div>
+  <nav class="banner-nav-wrap">
+    <ul class="nav-links">
+      <li><a href="#om">Om mig</a></li>
+      <li><a href="#tradgard">Tjänster</a></li>
+      <li><a href="#referenser">Referenser</a></li><li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-text">
+    <span class="hero-stamp">Jämtland &amp; runt om i Sverige</span>
+    <h1 class="hero-title">Trädgård<br><em>med hjärta &amp; händer</em></h1>
+    <p class="hero-body">Jag är Lovisa – utbildad trädgårdsmästare. Jag reser dit du bor och tar hand om din trädgård. Med noggrannhet och kärlek till det gröna.</p>
+    <div class="hero-ctas">
+      <a href="#kontakt" class="btn-red">Boka mig →</a>
+      <a href="#tradgard" class="btn-green">Se tjänster</a>
+    </div>
+  </div>
+  <div class="hero-illo">
+    <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;filter:drop-shadow(4px 6px 0 rgba(44,31,20,0.15))">
+      <ellipse cx="210" cy="160" rx="200" ry="160" fill="#d4eaf5" opacity="0.5"/>
+      <rect x="180" y="180" width="22" height="140" rx="4" fill="#7a5c3a"/>
+      <rect x="183" y="200" width="6" height="80" rx="2" fill="#9b7a52" opacity="0.4"/>
+      <ellipse cx="191" cy="145" rx="72" ry="58" fill="#4a7c3f"/>
+      <ellipse cx="191" cy="125" rx="58" ry="48" fill="#5a9a4e"/>
+      <ellipse cx="191" cy="108" rx="44" ry="38" fill="#6aaa4a"/>
+      <circle cx="165" cy="138" r="8" fill="#b03a2e"/>
+      <circle cx="215" cy="130" r="7" fill="#b03a2e"/>
+      <circle cx="185" cy="120" r="6" fill="#e07820"/>
+      <circle cx="200" cy="148" r="7" fill="#b03a2e"/>
+      <circle cx="172" cy="118" r="5" fill="#e07820"/>
+      <ellipse cx="60" cy="285" rx="45" ry="32" fill="#4a7c3f"/>
+      <ellipse cx="95" cy="278" rx="38" ry="28" fill="#5a9a4e"/>
+      <ellipse cx="125" cy="283" rx="35" ry="30" fill="#4a7c3f"/>
+      <rect x="22" y="257" width="145" height="8" rx="2" fill="#2d5228" opacity="0.4"/>
+      <rect x="290" y="220" width="110" height="80" rx="3" fill="#f7f0e0"/>
+      <rect x="288" y="218" width="114" height="82" rx="3" fill="none" stroke="#7a5c3a" stroke-width="2"/>
+      <polygon points="280,222 345,175 410,222" fill="#b03a2e"/>
+      <polygon points="280,222 345,175 410,222" fill="none" stroke="#7a2018" stroke-width="2"/>
+      <rect x="328" y="260" width="32" height="40" rx="2" fill="#c4934a"/>
+      <rect x="328" y="260" width="32" height="40" rx="2" fill="none" stroke="#7a5c3a" stroke-width="1.5"/>
+      <circle cx="354" cy="281" r="3" fill="#7a5c3a"/>
+      <rect x="295" y="232" width="26" height="22" rx="2" fill="#7ab8d4"/>
+      <rect x="295" y="232" width="26" height="22" rx="2" fill="none" stroke="#7a5c3a" stroke-width="1.5"/>
+      <line x1="308" y1="232" x2="308" y2="254" stroke="#7a5c3a" stroke-width="1"/>
+      <line x1="295" y1="243" x2="321" y2="243" stroke="#7a5c3a" stroke-width="1"/>
+      <rect x="369" y="232" width="26" height="22" rx="2" fill="#7ab8d4"/>
+      <rect x="369" y="232" width="26" height="22" rx="2" fill="none" stroke="#7a5c3a" stroke-width="1.5"/>
+      <line x1="382" y1="232" x2="382" y2="254" stroke="#7a5c3a" stroke-width="1"/>
+      <line x1="369" y1="243" x2="395" y2="243" stroke="#7a5c3a" stroke-width="1"/>
+      <rect x="358" y="178" width="18" height="32" rx="2" fill="#9b4722"/>
+      <path d="M367 175 C365 168 370 162 367 155 C364 148 369 142 366 135" fill="none" stroke="#888" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+      <line x1="288" y1="300" x2="272" y2="210" stroke="#7a5c3a" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="270" cy="305" rx="14" ry="8" fill="#c4934a" transform="rotate(-15 270 305)"/>
+      <circle cx="50" cy="312" r="6" fill="#b03a2e"/><circle cx="44" cy="306" r="5" fill="#b03a2e"/><circle cx="56" cy="306" r="5" fill="#b03a2e"/><circle cx="50" cy="300" r="5" fill="#b03a2e"/><circle cx="44" cy="318" r="5" fill="#b03a2e"/><circle cx="50" cy="310" r="4" fill="#f0c840"/>
+      <line x1="50" y1="316" x2="50" y2="335" stroke="#4a7c3f" stroke-width="2"/>
+      <circle cx="250" cy="308" r="5" fill="#e07820"/><circle cx="244" cy="302" r="4" fill="#e07820"/><circle cx="256" cy="302" r="4" fill="#e07820"/><circle cx="250" cy="296" r="4" fill="#e07820"/><circle cx="250" cy="304" r="3" fill="#f0c840"/>
+      <line x1="250" y1="313" x2="248" y2="332" stroke="#4a7c3f" stroke-width="2"/>
+      <ellipse cx="150" cy="310" rx="22" ry="16" fill="#e07820"/>
+      <circle cx="165" cy="298" r="14" fill="#e07820"/>
+      <polygon points="157,288 154,278 163,283" fill="#e07820"/>
+      <polygon points="173,288 176,278 167,283" fill="#e07820"/>
+      <polygon points="158,287 155,280 163,283" fill="#ffb38a" opacity="0.6"/>
+      <ellipse cx="161" cy="297" rx="3" ry="3.5" fill="#2c1f14"/>
+      <ellipse cx="169" cy="297" rx="3" ry="3.5" fill="#2c1f14"/>
+      <circle cx="162" cy="296" r="1" fill="white"/>
+      <circle cx="170" cy="296" r="1" fill="white"/>
+      <ellipse cx="165" cy="302" rx="2" ry="1.5" fill="#b03a2e"/>
+      <path d="M163 303 C163 306 162 308 160 309" fill="none" stroke="#b03a2e" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M167 303 C167 306 168 308 170 309" fill="none" stroke="#b03a2e" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="145" y1="301" x2="158" y2="302" stroke="#4a3522" stroke-width="0.8" opacity="0.6"/>
+      <line x1="145" y1="304" x2="158" y2="304" stroke="#4a3522" stroke-width="0.8" opacity="0.6"/>
+      <line x1="172" y1="302" x2="185" y2="301" stroke="#4a3522" stroke-width="0.8" opacity="0.6"/>
+      <line x1="172" y1="304" x2="185" y2="305" stroke="#4a3522" stroke-width="0.8" opacity="0.6"/>
+      <path d="M130 316 C120 310 110 320 115 328 C120 335 130 325 135 318" fill="none" stroke="#e07820" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="330" cy="315" rx="22" ry="14" fill="#7ab8d4"/>
+      <path d="M308 315 C300 310 296 305 298 300 C300 295 310 298 315 310" fill="none" stroke="#7ab8d4" stroke-width="4" stroke-linecap="round"/>
+      <path d="M348 310 L360 295" fill="none" stroke="#7ab8d4" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="330" cy="315" rx="22" ry="14" fill="none" stroke="#2d5a7a" stroke-width="1.5"/>
+      <ellipse cx="363" cy="300" rx="2" ry="3" fill="#7ab8d4" opacity="0.7"/>
+      <ellipse cx="368" cy="306" rx="2" ry="3" fill="#7ab8d4" opacity="0.5"/>
+      <path d="M0 335 C20 330 40 338 60 333 C80 328 100 336 120 332 C140 328 160 135 180 132 C200 329 220 336 240 333 C260 330 280 337 300 334 C320 331 340 337 360 334 C380 331 400 336 420 333 L420 380 L0 380 Z" fill="#4a7c3f"/>
+      <path d="M0 333 C20 328 40 336 60 331 C80 326 100 334 120 330 C140 326 160 333 180 330 C200 327 220 334 240 331 C260 328 280 335 300 332 C320 329 340 335 360 332 C380 329 400 334 420 331 L420 335 L0 335 Z" fill="#5a9a4e"/>
+    </svg>
+  </div>
+</section>
+
+<section class="about" id="om">
+  <div class="about-inner">
+    <div class="reveal">
+      <svg class="about-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="55" fill="#d4eaf5" stroke="#7ab8d4" stroke-width="3"/>
+        <ellipse cx="60" cy="90" rx="28" ry="22" fill="#4a7c3f"/>
+        <circle cx="60" cy="52" r="24" fill="#f5d5a0"/>
+        <ellipse cx="60" cy="32" rx="26" ry="8" fill="#b03a2e"/>
+        <rect x="44" y="20" width="32" height="14" rx="4" fill="#b03a2e"/>
+        <rect x="42" y="29" width="36" height="5" rx="2" fill="#7a2018"/>
+        <circle cx="52" cy="52" r="3.5" fill="#2c1f14"/><circle cx="68" cy="52" r="3.5" fill="#2c1f14"/>
+        <circle cx="53" cy="51" r="1.2" fill="white"/><circle cx="69" cy="51" r="1.2" fill="white"/>
+        <path d="M53 60 C55 64 65 64 67 60" fill="none" stroke="#7a5c3a" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="48" cy="57" r="5" fill="#e07820" opacity="0.2"/>
+        <circle cx="72" cy="57" r="5" fill="#e07820" opacity="0.2"/>
+        <line x1="32" y1="88" x2="20" y2="70" stroke="#4a7c3f" stroke-width="6" stroke-linecap="round"/>
+        <rect x="12" y="60" width="14" height="18" rx="2" fill="#c4934a" transform="rotate(-20 12 60)"/>
+        <line x1="88" y1="88" x2="100" y2="72" stroke="#4a7c3f" stroke-width="6" stroke-linecap="round"/>
+        <line x1="100" y1="72" x2="108" y2="60" stroke="#7a5c3a" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="106" cy="55" rx="6" ry="4" fill="#7ab8d4" transform="rotate(-30 106 55)"/>
+      </svg>
+    </div>
+    <div class="about-text">
+      <p class="section-label reveal">Om mig</p>
+      <h2 class="section-title reveal delay-1">Lovisa<br><em>Karindotter</em></h2>
+      <p class="reveal delay-1">Jag bor sedan sju år tillbaka i Jämtland, i en liten by i södra Årefjällen. Jag har ett stort intresse för att sköta om växter och vårda dem på rätt sätt – rätt beskärning och rätt skötsel håller växterna fina och frodiga.</p>
+      <p class="reveal delay-2">Jag trivs när jag är fri och kan resa runt och hälsa på släkt och vänner. Så tar jag med mitt företag och jobbar på olika orter – bland annat i Bollnäs, Finspång och Jönköping. Olika växtzoner inspirerar mig!</p>
+      <div class="cert-tag reveal delay-2">🎓 Utbildad trädgårdsmästare – <em>examensbevis publiceras snart</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="tradgard">
+  <div class="services-inner">
+    <div class="services-header">
+      <div>
+        <p class="section-label reveal">Tjänster</p>
+        <h2 class="section-title reveal delay-1">Mina<br><em>tjänster</em></h2>
+      </div>
+      <p class="services-intro reveal delay-2">Med rätt kunskap och varsamma händer hjälper jag dig med allt från häckar och buskar till fruktträd och bärbuskar.</p>
+    </div>
+        <div class="cards">
+
+      <div class="card reveal">
+        <span class="card-num">01</span>
+        <svg class="card-icon" viewBox="0 0 52 52" fill="none"><rect x="6" y="30" width="40" height="16" rx="8" fill="#4a7c3f"/><rect x="4" y="28" width="44" height="7" rx="3" fill="#2d5228"/><line x1="26" y1="28" x2="26" y2="10" stroke="#7a5c3a" stroke-width="4" stroke-linecap="round"/><ellipse cx="26" cy="18" rx="14" ry="10" fill="#6aaa4a"/><ellipse cx="26" cy="12" rx="10" ry="7" fill="#5a9a4e"/></svg>
+        <h3>Häckklippning</h3>
+        <p>Det är aldrig kört! En välskött häck som klipps 1–2 gånger om året blir tät med löv nerifrån och hela vägen upp.</p>
+        <p style="margin-top:.6rem">Långsamt växande häckar som idegran och buxbom räcker med 1 klippning per år. Snabbväxande som liguster, avenbok, måbär och tuja behöver oftast 2 gånger om året.</p>
+        <p style="margin-top:.6rem">Är din häck inte tät ända nerifrån har den troligtvis inte blivit klippt tillräckligt ofta – eller blivit felklippt. Jag hjälper dig rädda den och göra den levande och fin igen.</p>
+      </div>
+
+      <div class="card reveal delay-1">
+        <span class="card-num">02</span>
+        <svg class="card-icon" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="28" r="16" fill="#6aaa4a"/><circle cx="18" cy="22" r="10" fill="#5a9a4e"/><circle cx="32" cy="20" r="12" fill="#4a7c3f"/><line x1="26" y1="40" x2="26" y2="50" stroke="#7a5c3a" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Vård av buskar</h3>
+        <p>Har din buske fått växa fritt i några år och blivit för stor, risig eller börjat lägga sig ned? Då behöver den lite omsorg.</p>
+        <p style="margin-top:.6rem">Jag kommer hem till dig, ser över vad som behöver göras och hjälper dig få ordning på den.</p>
+      </div>
+
+      <div class="card reveal delay-2">
+        <span class="card-num">03</span>
+        <svg class="card-icon" viewBox="0 0 52 52" fill="none"><line x1="26" y1="48" x2="26" y2="10" stroke="#7a5c3a" stroke-width="3" stroke-linecap="round"/><line x1="10" y1="30" x2="26" y2="22" stroke="#4a7c3f" stroke-width="2.5" stroke-linecap="round"/><line x1="42" y1="30" x2="26" y2="22" stroke="#4a7c3f" stroke-width="2.5" stroke-linecap="round"/><line x1="8" y1="38" x2="26" y2="32" stroke="#5a9a4e" stroke-width="2" stroke-linecap="round"/><line x1="44" y1="38" x2="26" y2="32" stroke="#5a9a4e" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="8" r="6" fill="#6aaa4a"/><circle cx="26" cy="8" r="3" fill="#4a7c3f"/></svg>
+        <h3>Beskärning av fruktträd</h3>
+        <p>Visste du att ett fruktträd som mår bra ger <em>lite</em> frukt? Det är när trädet känner sig stressat och är rädd att dö som det ger rikligt med frukt – för att leva vidare genom nästa generation.</p>
+        <p style="margin-top:.6rem">Det gäller att hitta balansen: tillräckligt stressat för att bära frukt, men inte så mycket att det i ren panik skjuter tusen nya skott. Det är också extremt viktigt att jobba med rena verktyg och lägga snittet rätt, så inga sjukdomar skapas eller sprids.</p>
+      </div>
+
+      <div class="card wide reveal">
+        <div>
+          <span class="card-num">04</span>
+          <svg class="card-icon" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="10" r="8" fill="#6aaa4a"/><line x1="26" y1="18" x2="26" y2="48" stroke="#7a5c3a" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="28" x2="26" y2="22" stroke="#4a7c3f" stroke-width="2.5" stroke-linecap="round"/><line x1="40" y1="28" x2="26" y2="22" stroke="#4a7c3f" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="30" r="4" fill="#b03a2e"/><circle cx="42" cy="30" r="4" fill="#e07820"/></svg>
+          <h3>Uppbyggnad av fruktträd</h3>
+          <p style="font-size:.85rem;color:var(--brown);font-style:italic;margin-bottom:.6rem">även kallat uppbyggnadsbeskärning</p>
+        </div>
+        <div>
+          <p>De första åren i ett fruktträds liv är superviktiga. Det gäller att ha koll på hur trädet växer och hjälpa till att forma det på rätt sätt.</p>
+          <p style="margin-top:.7rem">Uppbyggnadsbeskärning innebär att forma unga träd under de första levnadsåren för att skapa en stark, balanserad och luftig krona, samt att reducera grenar med dåliga grenvinklar.</p>
+          <div class="tip">
+            <strong>🌿 JAS-perioden</strong>Juli, Augusti & September – alltid säkert att beskära. Men träd kan även beskäras hela vintern, från att trädet invintrat tills det vaknar igen. Jag föredrar att vänta tills löven fallit – då syns hela "skelettet" tydligt.
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <span class="card-num">05</span>
+        <svg class="card-icon" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="16" r="10" fill="#e07820" opacity=".8"/><circle cx="16" cy="22" r="8" fill="#b03a2e" opacity=".8"/><circle cx="36" cy="22" r="8" fill="#b03a2e" opacity=".8"/><line x1="26" y1="26" x2="26" y2="48" stroke="#7a5c3a" stroke-width="3" stroke-linecap="round"/><line x1="18" y1="36" x2="26" y2="34" stroke="#4a7c3f" stroke-width="2"/><line x1="34" y1="36" x2="26" y2="34" stroke="#4a7c3f" stroke-width="2"/></svg>
+        <h3>Beskärning & skötsel av bärbuskar</h3>
+        <p>En tät bärbuske med många gamla grenar blir lätt sjuk, grenarna böjer sig också lätt när bären tynger dem.</p>
+        <p style="margin-top:.6rem">Det du vill ha är en luftig buske med grenar i olika åldrar – upp till 5 år gamla. Då får du en fin buske som bär stora, fina bär.</p>
+      </div>
+
+      <div class="card reveal delay-1">
+        <span class="card-num">06</span>
+        <svg class="card-icon" viewBox="0 0 52 52" fill="none"><rect x="6" y="38" width="40" height="6" rx="2" fill="#4a7c3f"/><line x1="12" y1="38" x2="12" y2="20" stroke="#4a7c3f" stroke-width="3" stroke-linecap="round"/><line x1="22" y1="38" x2="22" y2="16" stroke="#4a7c3f" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="38" x2="32" y2="20" stroke="#4a7c3f" stroke-width="3" stroke-linecap="round"/><line x1="42" y1="38" x2="42" y2="24" stroke="#4a7c3f" stroke-width="3" stroke-linecap="round"/><ellipse cx="12" cy="18" rx="6" ry="5" fill="#6aaa4a"/><ellipse cx="22" cy="13" rx="7" ry="6" fill="#5a9a4e"/><ellipse cx="32" cy="17" rx="6" ry="5" fill="#6aaa4a"/><ellipse cx="42" cy="21" rx="5" ry="4" fill="#5a9a4e"/></svg>
+        <h3>Skötsel av trädgårdar</h3>
+        <p>Behöver din trädgård regelbunden omsorg? Jag hjälper dig med:</p>
+        <ul style="margin-top:.6rem;list-style:none">
+          <li style="font-family:var(--hand);font-size:.9rem;color:var(--brown-dark);padding:.25rem 0;display:flex;gap:.5rem;align-items:baseline"><span style="color:var(--green);font-size:.6rem">✦</span> Rensa ogräs</li>
+          <li style="font-family:var(--hand);font-size:.9rem;color:var(--brown-dark);padding:.25rem 0;display:flex;gap:.5rem;align-items:baseline"><span style="color:var(--green);font-size:.6rem">✦</span> Klippa gräs</li>
+          <li style="font-family:var(--hand);font-size:.9rem;color:var(--brown-dark);padding:.25rem 0;display:flex;gap:.5rem;align-items:baseline"><span style="color:var(--green);font-size:.6rem">✦</span> Rensa rabatter</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="refs" id="referenser">
+  <div class="refs-inner">
+    <p class="section-label reveal">Vad kunderna säger</p>
+    <h2 class="section-title reveal delay-1">Referenser<br><em>& omdömen</em></h2>
+    <div class="refs-grid">
+
+      <div class="ref-card reveal">
+        <div class="ref-stars">★★★★★</div>
+        <p class="ref-text">Tack för att du så omsorgsfullt och varsamt har beskurit vårt 80 år gamla äppelträd. Det blev fantastiskt fint! Välkommen tillbaka nästa år.</p>
+        <p class="ref-author">// Marie-Louise</p>
+      </div>
+
+      <div class="ref-card reveal delay-1">
+        <div class="ref-stars">★★★★★</div>
+        <p class="ref-text">Vi har haft hjälp med trädbeskärning i 2 år och är mycket nöjd med resultatet.</p>
+        <p class="ref-author">// Thomas Pyk</p>
+      </div>
+
+      <div class="ref-card reveal delay-2">
+        <div class="ref-stars">★★★★★</div>
+        <p class="ref-text">Jag blev väldigt nöjd med det arbete Lovisa gjort med mitt äppelträd och min häck. Hon jobbar väldigt bra och är supertrevlig.</p>
+        <p class="ref-author">// Eva Sonefors</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="rut" id="rut">
+  <div class="rut-inner">
+    <div class="reveal">
+      <div class="rut-num"><span>50</span>%</div>
+      <p class="rut-sub">Kostnadsminskning med RUT</p>
+    </div>
+    <div class="reveal delay-1">
+      <h3>RUT-avdrag – halva priset för dig</h3>
+      <p>Mina trädgårdstjänster berättigar till RUT-avdrag, vilket innebär att du betalar hälften av arbetskostnaden.</p>
+      <p>Läs mer om vilka tjänster som ger rätt till avdraget <a href="https://www.skatteverket.se//privat/fastigheterochbostad/rotarbeteochrutarbete/gerarbetetratttillrutavdrag.106.5c1163881590be297b53de7.html#Rubrik2-7" target="_blank" rel="noopener">här</a>. Är du osäker? Fråga mig!</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="contact-inner">
+    <div>
+      <p class="section-label reveal">Kontakt</p>
+      <h2 class="reveal delay-1">Hör av dig –<br><em>jag svarar snabbt</em></h2>
+      <p class="contact-intro reveal delay-1">Beskriv vad du behöver hjälp med så bokar vi en tid. För häckklippning: berätta vilken häck, hur lång, hur hög och när den klipptes senast. Bifoga gärna bild!</p>
+      <p class="contact-intro reveal delay-2">På vilket postnummer ska jobbet utföras?</p>
+      <svg viewBox="0 0 160 80" style="width:140px;margin-top:1.5rem;opacity:.75" class="reveal delay-3">
+        <circle cx="125" cy="45" r="14" fill="#e07820"/>
+        <polygon points="119,34 116,26 123,30" fill="#e07820"/>
+        <polygon points="131,34 134,26 127,30" fill="#e07820"/>
+        <circle cx="121" cy="43" r="3" fill="#2c1f14"/><circle cx="129" cy="43" r="3" fill="#2c1f14"/>
+        <circle cx="122" cy="42" r="1" fill="white"/><circle cx="130" cy="42" r="1" fill="white"/>
+        <ellipse cx="125" cy="48" rx="2" ry="1.5" fill="#b03a2e"/>
+        <line x1="112" y1="47" x2="120" y2="47" stroke="#4a3522" stroke-width="0.8" opacity="0.5"/>
+        <line x1="130" y1="47" x2="138" y2="47" stroke="#4a3522" stroke-width="0.8" opacity="0.5"/>
+        <path d="M105 50 C95 48 88 55 92 62" fill="none" stroke="#e07820" stroke-width="5" stroke-linecap="round"/>
+        <text x="8" y="72" font-family="'Caveat',cursive" font-size="13" fill="#b03a2e" font-weight="700">Kontakta Lovisa! ✦</text>
+      </svg>
+    </div>
+    <div class="reveal delay-1">
+      <form id="kontakt-form" action="https://formspree.io/f/mpqnvaae" method="POST">
+        <div class="form-row">
+          <div class="form-group"><label>Förnamn</label><input type="text" name="förnamn" placeholder="Anna" required></div>
+          <div class="form-group"><label>Efternamn</label><input type="text" name="efternamn" placeholder="Svensson" required></div>
+        </div>
+        <div class="form-group"><label>E-post</label><input type="email" name="email" placeholder="anna@example.com" required></div>
+        <div class="form-group"><label>Telefon</label><input type="tel" name="telefon" placeholder="070-123 45 67"></div>
+        <div class="form-group"><label>Postnummer</label><input type="text" name="postnummer" placeholder="t.ex. 831 00"></div>
+        <div class="form-group">
+          <label>Tjänst</label>
+          <select name="tjänst" required>
+            <option value="" disabled selected>Välj tjänst...</option>
+            <optgroup label="Trädgård"><option>Häckklippning</option><option>Vård av buskar</option><option>Fruktträdsbeskärning</option><option>Uppbyggnadsbeskärning</option><option>Bärbuskar</option></optgroup>
+    <option>Övrigt</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Meddelande</label><textarea name="meddelande" placeholder="Beskriv vad du behöver hjälp med. För häckklippning: vilken typ av häck, hur lång, hur hög och när klipptes den senast?" required></textarea></div>
+        <button type="submit" id="skicka-btn" class="btn-red" style="border:none;cursor:pointer;font-size:1rem">Skicka förfrågan ✦</button>
+        <p id="form-status" style="margin-top:.8rem;font-family:var(--scrawl);font-size:1rem;display:none"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Lovisas <span>✦</span> Trädgårdsskötsel</div>
+  <p>Jämtland &amp; runt om i Sverige &nbsp;·&nbsp; <a href="mailto:lovisa@example.com">lovisa@example.com</a></p>
+  <nav class="footer-links">
+    <a href="#om">Om mig</a><a href="#tradgard">Tjänster</a><a href="#kontakt">Kontakt</a>
+  </nav>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  const form = document.getElementById('kontakt-form');
+  const btn = document.getElementById('skicka-btn');
+  const status = document.getElementById('form-status');
+  if(form) form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    btn.textContent = 'Skickar...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if(res.ok){
+        btn.textContent = '✓ Skickat!';
+        btn.style.background = 'var(--green)';
+        btn.style.boxShadow = '4px 4px 0 var(--green-dark)';
+        status.textContent = 'Tack! Lovisa hör av sig inom kort.';
+        status.style.display = 'block';
+        status.style.color = 'var(--green-dark)';
+        form.reset();
+      } else {
+        throw new Error();
+      }
+    } catch(err) {
+      btn.textContent = 'Skicka förfrågan ✦';
+      btn.disabled = false;
+      status.textContent = 'Något gick fel – försök igen eller mejla direkt.';
+      status.style.display = 'block';
+      status.style.color = 'var(--red)';
+    }
+  });
+</script>
+</body>
+</html>
